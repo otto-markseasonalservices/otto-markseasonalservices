@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Otto and Mark's Seasonal Services</title>
+<meta name="claude:search" content="Booking website for a neighborhood snow shoveling and leaf raking business. Visitors pick a service and a person, see the price, and choose an open day and time, and book on the page. A sign-in for the owners lists bookings. It has an illustrated house that changes with the chosen service, a ZIP code checker, hours and contact details, in royal blue and lime.">
+<meta name="description" content="Snow shoveling, salting and leaf raking in Maplewood and South Orange, NJ. Visits from $45. Book online.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10152f);--ink:light-dark(#171d42,#eef1ff);--soft:light-dark(#4c5378,#b9c0e4);--line:light-dark(#c9cee6,#3d467a);--blue:#3b4da8;--deep:#26347f;--lime:#b4db7c;--link:light-dark(#3b4da8,#b4db7c);--pick:light-dark(#edf0ff,#222c5c);
+--sky1:light-dark(#2f419c,#0b1030);--sky2:light-dark(#3f63b8,#1b2660);--sky3:light-dark(#b5dcf5,#4c62ad);--hill:light-dark(#86b3dc,#2c3b7d);--snow:light-dark(#fff,#c3cdf0);--shade:light-dark(#d3e2f5,#93a2d6);--grass:light-dark(#7fb351,#35603a);--grass2:light-dark(#649a3d,#284c30);--win:light-dark(#cfe9fa,#ffd98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Rubik,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:800;line-height:1.06;letter-spacing:-.015em;text-wrap:balance}
+h1{font-size:clamp(34px,4.3vw,52px)}h2{font-size:clamp(28px,3.2vw,42px)}h3{font-size:20px;line-height:1.25}
+a{color:inherit}:focus-visible{outline:3px solid #f0ad4e;outline-offset:3px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(32px,6vw,88px)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:10px;font-weight:700;font-size:18px;text-decoration:none;background:var(--blue);color:#fff}
+.btn:hover{background:var(--deep)}
+/* hero */
+.hero{position:relative;background:var(--snow);padding:0 max(5vw,16px) 56px;isolation:isolate}
+.hero[data-s=leaf]{background:var(--grass)}
+.scene{position:absolute;inset:0;z-index:-1;width:100%;height:100%;display:block}
+header{display:flex;align-items:center;gap:12px;padding:18px 0;color:#fff;max-width:1240px;margin:auto}
+header svg{width:46px;flex:none}header b{font-weight:700;line-height:1.15;flex:1}header a{text-decoration:none;min-height:44px;display:flex;align-items:center;font-weight:500}header a:hover{text-decoration:underline}
+nav{display:flex;gap:22px}
+.top{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,470px);gap:48px;min-height:640px}
+.say{color:#fff;padding-top:clamp(12px,3vw,40px)}.say p{margin-top:16px;font-size:19px;max-width:30em}
+form{background:var(--bg);border-radius:18px;padding:26px;align-self:start;box-shadow:0 18px 44px #0b103055;margin-top:12px}
+form h2{font-size:28px}
+fieldset{border:0;padding:0;margin:18px 0 0}legend{padding:0;font-weight:500;margin-bottom:8px}
+label.o{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:11px 16px;cursor:pointer;margin-top:8px}
+label.o small{font-size:15px;color:var(--soft);line-height:1.35}label.o strong{font-size:26px;grid-row:span 2;grid-column:2;grid-row-start:1}
+label.o b{font-weight:700}
+input[type=radio]{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+label.o:has(:checked){border-color:var(--link);background:var(--pick);box-shadow:inset 0 0 0 1px var(--link)}
+label.o:has(:focus-visible){outline:3px solid #f0ad4e;outline-offset:2px}
+.who{display:grid;grid-template-columns:1fr 1fr;gap:10px}.who label.o{margin:0;grid-template-columns:1fr;text-align:center;min-height:48px}
+#sum{margin:18px 0 10px;font-weight:500}.note{font-size:15px;color:var(--soft);margin-top:10px}
+.scene g{transition:opacity .35s}.hero:not([data-s=leaf]) .leaf,.hero[data-s=leaf] .winter,.hero:not([data-s=salt]) .salt{opacity:0}
+@keyframes fall{to{transform:translateY(60px)}}.flakes{animation:fall 7s linear infinite alternate}
+@media(prefers-reduced-motion:reduce){.flakes{animation:none}.scene g{transition:none}}
+/* booking steps */
+.scene{max-height:960px}[hidden]{display:none!important}
+button{font:inherit;color:inherit;cursor:pointer}button.btn{border:0;width:100%;color:#fff}button.btn:disabled{opacity:.5;cursor:default}
+.strip{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 4px 10px;margin:0 -4px}
+.strip button{flex:none;width:66px;min-height:72px;scroll-snap-align:start;border:2px solid var(--line);border-radius:12px;background:none;line-height:1.2;font-size:15px;padding:4px}
+.strip b{display:block;font-size:20px}.strip button:disabled{opacity:.4;cursor:default}
+.times{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px;min-height:48px}
+.times button{min-height:46px;border:2px solid var(--line);border-radius:10px;background:none;font-weight:500;padding:4px}
+[aria-pressed=true]{border-color:var(--link)!important;background:var(--pick)!important;box-shadow:inset 0 0 0 1px var(--link)}
+.who{grid-template-columns:1.3fr 1fr 1fr}.who label.o{padding:9px 6px}
+.f{display:block;margin-top:14px;font-weight:500}.f input,.f select,.f textarea{display:block;width:100%;margin-top:5px;min-height:48px;font:inherit;padding:9px 14px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.lnk{background:none;border:0;padding:10px 0;min-height:44px;color:var(--link);font-weight:500;text-decoration:underline}
+.err{color:light-dark(#a3182b,#ffb1b9);font-weight:500;margin-top:12px}.err:empty{display:none}
+#demo{background:var(--lime);color:#171d42;padding:10px max(5vw,16px);font-weight:500;text-align:center}
+/* host page */
+#host{min-height:70vh}#host .hd{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
+.hg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);margin-top:28px}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.seg button{min-height:44px;padding:6px 16px;border:2px solid var(--line);border-radius:10px;background:none;font-weight:500}
+.day{margin-top:26px;font-size:20px;font-weight:700}
+.bk{border:2px solid var(--line);border-radius:14px;padding:16px 18px;margin-top:10px}.bk.done{opacity:.6}
+.bk h4{margin:0;font-size:19px;display:flex;justify-content:space-between;gap:12px}.bk p{overflow-wrap:anywhere}.bk a{color:var(--link);font-weight:500;display:inline-block;padding:8px 14px 8px 0}
+.bk em{font-style:normal;font-size:14px;font-weight:700;background:var(--lime);color:#171d42;border-radius:6px;padding:2px 8px;margin-left:8px}
+.bk .seg{margin:8px 0 0}
+@media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}}
+/* bands */
+.blue{background:var(--blue);color:#fff}.blue .btn{background:var(--lime);color:#171d42}.blue .btn:hover{background:#c8ea98}
+.hrs{margin-top:28px;display:grid;gap:20px}.hrs p{display:flex;justify-content:space-between;flex-wrap:wrap;gap:0 12px}.hrs b{font-weight:700}
+.bar{height:26px;border-radius:6px;background:var(--pick);margin-top:6px;position:relative;overflow:hidden}.bar i{position:absolute;inset:0 0 0 var(--a);background:var(--blue)}
+.ax{display:flex;justify-content:space-between;font-size:15px;color:var(--soft)}
+.zip{display:flex;gap:10px;margin-top:10px;max-width:400px}.zip input{flex:1;font:inherit;font-size:20px;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}.zip button{border:0;width:auto;font-family:inherit;cursor:pointer}
+#zr{margin-top:12px;min-height:3.1em;font-weight:500}
+blockquote{margin:0;font-size:clamp(24px,2.7vw,34px);font-weight:700;line-height:1.25;text-wrap:balance}
+.say2 p{margin-top:16px;max-width:34em}
+.tel{font-size:clamp(30px,4vw,46px);font-weight:800;text-decoration:none;display:inline-block;margin-top:14px;color:var(--link)}
+.ln{display:block;width:fit-content;padding:9px 0;color:var(--link);font-weight:500;overflow-wrap:anywhere}
+footer{background:var(--deep);color:#fff;padding:26px max(5vw,16px)}footer div{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}footer a{padding:10px 0}footer span{flex:1 1 260px}
+@media(max-width:900px){.top{display:block;min-height:0}.say{height:500px}.scene{height:600px}form{max-width:620px;margin:0 auto}.hero{padding-bottom:44px}}
+@media(max-width:560px){nav a:not(:last-child){display:none}form{padding:20px 16px}header b{font-size:16px}.say{height:520px}.say p{display:none}.scene{height:625px}}
+</style></head><body>
+<p id="demo" hidden>Preview: bookings made here stay in this browser and are not sent to anyone.</p>
+<div id="site">
+<div class="hero" id="hero" data-s="snow">
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMinYMax slice" aria-hidden="true">
+<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".54" stop-color="var(--sky2)"/><stop offset=".8" stop-color="var(--sky3)"/></linearGradient>
+<linearGradient id="dr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#626b8c"/><stop offset="1" stop-color="#474f70"/></linearGradient></defs>
+<path fill="url(#sk)" d="M0-900h1600V900H0z"/><path fill="var(--sky1)" d="M0-900h1600V2H0z"/>
+<path fill="var(--hill)" d="M0 610q170-90 360-40t380-30 420 30 440-50v300H0z"/>
+<!-- ground -->
+<g class="leaf"><path fill="var(--grass)" d="M0 690q400-46 800-14t800-10v240H0z"/><path fill="var(--grass2)" d="M0 800q180-50 370-10l-40 110H0z"/></g>
+<g class="winter"><path fill="var(--snow)" d="M0 680q400-46 800-14t800-10v250H0z"/><path fill="var(--shade)" d="M0 800q180-50 370-10l-40 110H0z"/></g>
+<!-- tree -->
+<path fill="none" stroke="#5a3a35" stroke-linecap="round" stroke-width="26" d="M775 735q8-120-2-220"/><path fill="none" stroke="#5a3a35" stroke-linecap="round" stroke-width="12" d="M775 600q-50-40-70-110M775 570q50-40 72-120M773 520q-6-50 10-100M722 545q-30-8-48-30M822 510q26-4 44-26"/>
+<g class="leaf"><g fill="#d9772b"><circle cx="700" cy="480" r="66"/><circle cx="775" cy="425" r="82"/><circle cx="850" cy="475" r="68"/><circle cx="775" cy="510" r="70"/></g><g fill="#f0ad4e"><circle cx="722" cy="440" r="50"/><circle cx="780" cy="395" r="46"/><circle cx="680" cy="470" r="30"/></g></g>
+<g class="winter" fill="none" stroke="var(--snow)" stroke-linecap="round" stroke-width="7"><path d="M697 484q14 56 46 86M840 446q-16 46-44 76M668 510q18 22 44 28M778 416q-10 40-6 76"/></g>
+<!-- house -->
+<path fill="var(--shade)" opacity=".55" d="M90 712h590l40 26H60z"/>
+<path fill="#f4efe6" d="M110 520h290v200H110z"/><path fill="#d8cfc4" d="M400 560h230v160H400z"/>
+<path fill="#f4efe6" d="M110 522l145-120 145 120z"/><path fill="#6e1a22" d="M80 536l175-150 175 150-18 16L255 420 98 552zM400 562l18-52h200l40 52z"/><path fill="#511118" d="M255 386l175 150-18 16L255 420z"/>
+<path fill="#7d2a30" d="M330 372h36v78l-36-30z"/>
+<path fill="#3b4da8" d="M232 610h54v110h-54z"/><circle cx="277" cy="668" r="4" fill="#f0ad4e"/><path fill="#fff" d="M136 596h70v64h-70zM314 596h64v64h-64zM224 470h62v56h-62z"/><path fill="var(--win)" d="M142 602h27v52h-27zM173 602h27v52h-27zM320 602h24v52h-24zM348 602h24v52h-24zM230 476h23v44h-23zM257 476h23v44h-23z"/>
+<path fill="#fff" d="M430 598h172v122H430z"/><path stroke="#c6cbe0" stroke-width="4" d="M430 628h172M430 658h172M430 688h172"/>
+<!-- driveway -->
+<path fill="url(#dr)" d="M426 720h180l170 190H350z"/>
+<g class="winter"><path fill="var(--snow)" d="M74 540q-6-16 10-24l171-146 171 146q14 8 6 22-14 6-26-4L255 408 104 536q-16 12-30 4zM396 562q2-52 26-62h192q28 14 48 60-20 12-44 2-20 12-44 0-24 12-48 0-24 12-48 0-24 12-46 2-20 8-36-2z"/><path fill="var(--snow)" d="M326 374q20-20 44 0v12h-44z"/>
+<path fill="var(--snow)" d="M428 716q-30 20-34 60-40 40-46 134H250q0-110 70-150 40-46 108-44zM604 716q40 6 62 46 60 30 80 70 60 30 70 78H740q-20-50-56-84-30-60-80-110z"/><path fill="var(--shade)" d="M428 716q-30 20-34 60-40 40-46 134h26q4-80 42-124 6-40 12-70zM604 716q50 50 80 110 36 34 56 84h-22q-20-44-52-78-30-60-62-116z"/>
+<g transform="translate(-590 10) rotate(14 850 800)"><path stroke="#c98a45" stroke-width="11" stroke-linecap="round" d="M850 610v150"/><path fill="none" stroke="#26347f" stroke-width="11" stroke-linecap="round" d="M832 606h36"/><path fill="#3b4da8" d="M808 752h84l8 76q-50 14-100 0z"/><path fill="#2c3a86" d="M850 752h42l8 76q-24 8-50 8z"/></g><path fill="var(--snow)" d="M130 866q60-44 120-34t120 40v38H130z"/>
+<g class="flakes" fill="#fff" id="fl"></g></g>
+<g class="salt" fill="#fff" id="sa"></g>
+<g class="leaf"><g transform="translate(-625 0)"><path fill="#a34a1f" d="M690 868q30-96 128-104t146 104z"/><path fill="#d9772b" d="M690 868q30-96 128-104 30 30-10 60t-20 44z"/></g><g id="lv"></g>
+<g transform="translate(-600 0) rotate(-16 905 700)"><path stroke="#c98a45" stroke-width="10" stroke-linecap="round" d="M905 580v200"/><path fill="none" stroke="#26347f" stroke-width="6" stroke-linecap="round" d="M905 780l-46 54M905 780l-24 60M905 780v62M905 780l24 60M905 780l46 54M876 812h58"/></g></g>
+</svg>
+<header><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#fff"/><g stroke="#fff" stroke-width="5"><path fill="#9acb5b" d="M50 50L18 18a45 45 0 0 1 64 0z"/><path fill="#f0ad4e" d="M50 50l32-32a45 45 0 0 1 0 64z"/><path fill="#6e1a22" d="M50 50l32 32a45 45 0 0 1-64 0z"/><path fill="#4a9ad6" d="M50 50L18 82a45 45 0 0 1 0-64z"/></g><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M20 40v20M11 45l18 10M11 55l18-10"/><circle cx="50" cy="20" r="5"/></g><circle cx="80" cy="50" r="6" fill="#fff"/><path fill="#fff" d="M50 70l4 6 6-1-3 6 2 5-7-1-2 6-2-6-7 1 2-5-3-6 6 1z"/></svg>
+<b>Otto and Mark's Seasonal Services</b><nav><a href="#hours">Hours and area</a><a href="#about">About us</a><a href="#contact">Contact</a></nav></header>
+<main class="top"><div class="say"><h1>We shovel snow and rake leaves in Maplewood and South Orange</h1><p>Pick a job, see the price, and choose a time.</p></div>
+<form id="book" novalidate>
+<div id="p1"><h2>Book a visit</h2>
+<fieldset><legend>What do you need?</legend><div id="svc"></div></fieldset>
+<fieldset><legend>Who should come?</legend><div class="who"><label class="o"><input type="radio" name="w" id="w-any" value="any"><b>Either</b></label><label class="o"><input type="radio" name="w" id="w-otto" value="otto"><b>Otto</b></label><label class="o"><input type="radio" name="w" id="w-mark" value="mark"><b>Mark</b></label></div></fieldset>
+<fieldset><legend id="mon">Pick a day and time</legend><div class="strip" id="days"></div><div class="times" id="times" aria-live="polite"></div></fieldset>
+<p id="sum" aria-live="polite"></p><button type="button" class="btn" id="next">Continue</button></div>
+<div id="p2" hidden><h2>Where should we go?</h2><p id="sum2" style="margin-top:10px;font-weight:500"></p>
+<label class="f">Your name<input id="name" autocomplete="name" maxlength="80"></label>
+<label class="f">Phone number<input id="phone" type="tel" autocomplete="tel" maxlength="25"></label>
+<label class="f">Street address<input id="address" autocomplete="street-address" maxlength="120"></label>
+<label class="f">Town<select id="zip2"><option value="07040">Maplewood (07040)</option><option value="07079">South Orange (07079)</option></select></label>
+<label class="f">Anything we should know? (optional)<textarea id="notes" rows="2" maxlength="400"></textarea></label>
+<p class="err" id="err" role="alert"></p>
+<button class="btn" id="send" style="margin-top:16px">Book this visit</button>
+<p class="note">Nothing to pay online. Only Otto and Mark can see your details.</p><button type="button" class="lnk" id="back">Change the job or time</button></div>
+<div id="p3" hidden><h2>You're booked</h2><p id="ok" style="margin-top:14px;font-size:19px"></p><p style="margin-top:14px">Need to change or cancel? Call or text Mark at <a href="tel:+12014074632">201-407-4632</a>.</p><button type="button" class="btn" id="again" style="margin-top:20px">Book another visit</button></div>
+</form></main>
+</div>
+<section class="band" id="hours"><div class="in two"><div><h2>When we work</h2><div class="hrs"><div><p><b>School days</b><span>from 3:30 PM</span></p><div class="bar" style="--a:72.7%"><i></i></div></div><div><p><b>Weekends and breaks</b><span>from 7:30 AM</span></p><div class="bar" style="--a:0%"><i></i></div><p class="ax"><span>7:30 AM</span><span>6:30 PM</span></p></div><p>The last visit of the day starts at 5:30 PM.</p></div></div>
+<div><h2>Do we come to your street?</h2><p style="margin-top:16px">We cover Maplewood (07040) and South Orange (07079).</p>
+<form id="zf" style="all:unset;display:block;margin-top:18px"><label for="zip"><b>Your ZIP code</b></label><div class="zip"><input id="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code"><button class="btn">Check</button></div></form><p id="zr" role="status"></p></div></div></section>
+<section class="band blue" id="about"><div class="in two"><div class="say2"><h2>It's always one of us at your door</h2><p>We're Otto and Mark, two friends from the neighborhood who started this business together. When you book, one of the two of us does the job.</p><p>We're still in school, so on school weeks we head out once class is over.</p></div>
+<div><blockquote>“I really appreciate how hard you work and how dependable you are.”</blockquote><p style="margin:14px 0 4px">David A.</p></div></div></section>
+<section class="band" id="contact"><div class="in two"><div><h2>Rather talk first?</h2><a class="tel" href="tel:+12014074632">201-407-4632</a><p>Call Mark with any question about your yard or driveway.</p></div>
+<div><h3>Other ways to reach us</h3><a class="ln" href="mailto:mark.mccandlish@icloud.com">mark.mccandlish@icloud.com</a><a class="ln" href="https://www.tiktok.com/@om.seasonal.services">@om.seasonal.services on TikTok</a><a class="btn" style="margin-top:14px;max-width:320px" href="#book">Book a visit</a></div></div></section>
+<footer><div class="in"><span>Otto and Mark's Seasonal Services, Maplewood, NJ</span><a href="#book">Book</a><a href="#hours">Hours and area</a><a href="#contact">Contact</a><a href="#host">Host sign in</a></div></footer></div>
+<section class="band" id="host" hidden><div class="in" id="hin"></div></section>
+<script type="module">
+/* Connects the site to your Firebase project. These values are public by design; firestore.rules keeps customer details private. */
+const FIREBASE = {
+  apiKey: "AIzaSyAEnVXAD86nR7pKmM6xhrfpVuwP7R6dPS4",
+  authDomain: "seasonal-services.firebaseapp.com",
+  projectId: "seasonal-services",
+  storageBucket: "seasonal-services.firebasestorage.app",
+  messagingSenderId: "601383069057",
+  appId: "1:601383069057:web:e7ebb28c206a3f96443480"
+};
+
+/* Prices live here. */
+const S={snow:{n:'Snow shoveling',d:'Your driveway, cleared',p:45},salt:{n:'Snow shoveling and salting',d:'Cleared, then salted against ice',p:55},leaf:{n:'Leaf raking',d:'Your full yard, raked',p:45}};
+const W={otto:'Otto',mark:'Mark'},TOWN={'07040':'Maplewood','07079':'South Orange'};
+const FULL=['0730','0830','0930','1030','1130','1230','1330','1430','1530','1630','1730'],AFTER=['1530','1630','1730'];
+const MODES={school:'School day',full:'Full day',off:'Day off'},AHEAD=60;
+
+const $=i=>document.getElementById(i),esc=t=>String(t??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+/* All dates and times are New Jersey time, wherever the visitor is. */
+const ny=()=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}).formatToParts(new Date()).map(x=>[x.type,x.value]));return{d:`${p.year}-${p.month}-${p.day}`,t:p.hour+p.minute}};
+const utc=d=>new Date(d+'T12:00:00Z'),add=(d,n)=>{const x=utc(d);x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const fmt=(d,o)=>utc(d).toLocaleDateString('en-US',{timeZone:'UTC',...o}),long=d=>fmt(d,{weekday:'long',month:'long',day:'numeric'});
+const clock=t=>{const h=+t.slice(0,2);return`${h%12||12}:${t.slice(2)} ${h<12?'AM':'PM'}`};
+const sid=(d,t,w)=>`${d}_${t}_${w}`;
+
+/* ---------- storage: Firebase when set up, this browser when previewing ---------- */
+const demo=()=>{const K='om-preview',subs=new Set;let mem;
+ const get=()=>{try{mem=JSON.parse(localStorage.getItem(K))||mem}catch{}return mem||{slots:{},bookings:{},days:{}}};
+ const put=f=>{const v=structuredClone(get());f(v);mem=v;try{localStorage.setItem(K,JSON.stringify(v))}catch{}subs.forEach(s=>s())};
+ const sub=f=>{subs.add(f);f();return()=>subs.delete(f)};
+ addEventListener('storage',()=>subs.forEach(s=>s()));let user=null,au;
+ return{open:cb=>sub(()=>{const v=get();cb(new Set(Object.keys(v.slots)),v.days)}),
+  book:async(id,b)=>{if(get().slots[id])throw{code:'taken'};put(v=>{v.slots[id]={date:b.date};v.bookings[id]={...b,at:Date.now()}})},
+  auth:cb=>{au=cb;cb(user)},signIn:async()=>au(user='preview'),signOut:async()=>au(user=null),
+  bookings:cb=>sub(()=>cb(Object.entries(get().bookings).map(([id,b])=>({id,...b})))),
+  cancel:async id=>put(v=>{delete v.slots[id];delete v.bookings[id]}),done:async(id,x)=>put(v=>{v.bookings[id].done=x}),
+  day:async(d,m)=>put(v=>{v.days[d]=m}),block:async(id,on)=>put(v=>{if(on)v.slots[id]={date:id.slice(0,10)};else delete v.slots[id]})}};
+const live=async()=>{const B='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+ const[A,F,U]=await Promise.all(['app','firestore','auth'].map(x=>import(B+x+'.js')));
+ const app=A.initializeApp(FIREBASE),db=F.getFirestore(app),au=U.getAuth(app);window.__test?.(F,db,U,au);
+ const doc=(c,i)=>F.doc(db,c,i),from=c=>F.query(F.collection(db,c),F.where('date','>=',ny().d));
+ return{open:(cb,bad)=>{let s,d;const go=()=>s&&d&&cb(s,d);
+   const a=F.onSnapshot(from('slots'),q=>{s=new Set(q.docs.map(x=>x.id));go()},bad),b=F.onSnapshot(from('days'),q=>{d=Object.fromEntries(q.docs.map(x=>[x.id,x.data().mode]));go()},bad);return()=>{a();b()}},
+  book:async(id,b)=>{const w=F.writeBatch(db);w.set(doc('slots',id),{date:b.date});w.set(doc('bookings',id),{...b,at:F.serverTimestamp()});
+   try{await w.commit()}catch(e){if(e.code==='permission-denied'&&(await F.getDocFromServer(doc('slots',id))).exists())throw{code:'taken'};throw e}},
+  auth:cb=>U.onAuthStateChanged(au,u=>cb(u?.email||null)),signIn:()=>U.signInWithPopup(au,new U.GoogleAuthProvider),signOut:()=>U.signOut(au),
+  bookings:(cb,bad)=>F.onSnapshot(F.query(F.collection(db,'bookings'),F.where('date','>=',add(ny().d,-30))),q=>cb(q.docs.map(x=>({id:x.id,...x.data(),at:x.data().at?.toMillis?.()||Date.now()}))),bad),
+  cancel:id=>{const w=F.writeBatch(db);w.delete(doc('slots',id));w.delete(doc('bookings',id));return w.commit()},done:(id,x)=>F.updateDoc(doc('bookings',id),{done:x}),
+  day:(d,m)=>F.setDoc(doc('days',d),{date:d,mode:m}),block:(id,on)=>on?F.setDoc(doc('slots',id),{date:id.slice(0,10)}):F.deleteDoc(doc('slots',id))}};
+
+/* ---------- picture ---------- */
+const r=(n,a,b)=>{const x=Math.sin(n*127.1)*43758.5453;return a+(x-Math.floor(x))*(b-a)},rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+$('fl').innerHTML=rep(110,i=>r(i+99,-60,640)<(r(i,0,1600)<960?360:90)?'':`<circle cx="${r(i,0,1600)|0}" cy="${r(i+99,-60,640)|0}" r="${r(i+7,2,6).toFixed(1)}"/>`);
+$('sa').innerHTML=rep(130,i=>{const t=r(i,0,1);return`<circle cx="${(445-50*t+r(i+50,0,1)*(145+200*t))|0}" cy="${(728+t*165)|0}" r="${(2+t*2.4).toFixed(1)}"/>`});
+const C=['#f0ad4e','#d9772b','#6e1a22','#e8c04a'];
+$('lv').innerHTML=rep(75,i=>{const p=i<38,x=p?r(i,95,305):r(i,20,1580),y=p?862-r(i+3,0,1)*(88-Math.abs(x-200)*.62):r(i+3,735,890);return`<path fill="${C[i%4]}" transform="translate(${x|0} ${y|0}) rotate(${r(i+9,0,360)|0})" d="M-11 0Q0-11 11 0 0 11-11 0"/>`});
+
+/* ---------- booking ---------- */
+const m=+ny().d.slice(5,7),F0=['name','phone','address','zip2','notes'];
+let st={s:m>9&&m<12?'leaf':'snow',w:'any',d:'',t:'',p:1,z:'',f:{},ok:''},taken=null,days={},store,failed=false;
+const mode=d=>days[d]||([0,6].includes(utc(d).getUTCDay())?'full':'school');
+const slots=d=>{const n=ny();return({full:FULL,school:AFTER,off:[]})[mode(d)].filter(t=>d>n.d||t>n.t)};
+const free=(d,t)=>(st.w==='any'?['otto','mark']:[st.w]).filter(w=>!taken.has(sid(d,t,w)));
+const opens=d=>slots(d).filter(t=>free(d,t).length);
+$('svc').innerHTML=Object.entries(S).map(([k,v])=>`<label class="o"><input type="radio" name="s" id="s-${k}" value="${k}"><b>${v.n}</b><small>${v.d}</small><strong>$${v.p}</strong></label>`).join('');
+const strip=(el,sel,off)=>{const n=ny().d,x=el.scrollLeft;el.innerHTML=Array.from({length:AHEAD},(_,i)=>add(n,i)).map(d=>`<button type="button" data-d="${d}" aria-pressed="${d===sel}" aria-label="${long(d)}"${off(d)?' disabled':''}>${fmt(d,{weekday:'short'})}<b>${+d.slice(8)}</b>${fmt(d,{month:'short'})}</button>`).join('');el.scrollLeft=x};
+const draw=()=>{const v=S[st.s],n=ny().d;$('hero').dataset.s=st.s;$('s-'+st.s).checked=$('w-'+st.w).checked=true;
+ [1,2,3].forEach(i=>$('p'+i).hidden=st.p!==i);
+ if(!taken){$('times').textContent=failed?'The calendar could not load. Please call or text Mark at 201-407-4632.':'Loading open times';$('next').disabled=true;$('sum').textContent=`${v.n}, about 1 hour, $${v.p}`;return}
+ if(!st.d||st.d<n)st.d=Array.from({length:AHEAD},(_,i)=>add(n,i)).find(d=>opens(d).length)||n;
+ if(st.p<3&&!opens(st.d).includes(st.t)){if(st.t&&st.p===2){st.p=1;$('p1').hidden=false;$('p2').hidden=true}st.t=''}
+ strip($('days'),st.d,d=>!opens(d).length);
+ $('times').innerHTML=opens(st.d).map(t=>`<button type="button" data-t="${t}" aria-pressed="${t===st.t}">${clock(t)}</button>`).join('')||'No open times this day. Try another.';
+ const what=`${v.n}${st.w==='any'?'':' with '+W[st.w]}`;
+ $('sum').textContent=st.t?`${what}, ${fmt(st.d,{weekday:'short',month:'short',day:'numeric'})} at ${clock(st.t)}, $${v.p}`:`${what}, about 1 hour, $${v.p}`;
+ $('next').disabled=!st.t;$('next').textContent=st.t?'Continue':'Pick a time';
+ $('sum2').textContent=$('sum').textContent;$('ok').textContent=st.ok};
+const go=p=>{st.p=p;$('err').textContent='';draw();$('book').scrollIntoView({block:'nearest'});const h=$('p'+p).querySelector('h2');h.tabIndex=-1;h.focus({preventScroll:true})};
+$('book').addEventListener('change',e=>{if(e.target.name==='s'||e.target.name==='w'){st[e.target.name]=e.target.value;draw()}});
+$('book').addEventListener('input',e=>{if(F0.includes(e.target.id))st.f[e.target.id]=e.target.value});
+$('book').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.d){st.d=b.dataset.d;draw();$('days').querySelector('[aria-pressed=true]').focus()}
+ if(b.dataset.t){st.t=b.dataset.t;draw();$('times').querySelector('[aria-pressed=true]').focus()}});
+$('next').onclick=()=>st.t&&go(2);$('back').onclick=()=>go(1);$('again').onclick=()=>{st.t='';go(1)};
+$('book').addEventListener('submit',async e=>{e.preventDefault();if(st.p!==2||$('send').disabled)return;const v=Object.fromEntries(F0.map(i=>[i,$(i).value.trim()])),bad=(i,t)=>{$('err').textContent=t;$(i).focus()};
+ if(v.name.length<2)return bad('name','Please enter your name.');
+ if(v.phone.replace(/\D/g,'').length<10)return bad('phone','Please enter a phone number with area code.');
+ if(v.address.length<5||!/\d/.test(v.address))return bad('address','Please enter your house number and street.');
+ const f=free(st.d,st.t);if(!f.length){st.t='';return go(1)}
+ const w=f[Math.random()*f.length|0],b={date:st.d,time:st.t,who:w,job:st.s,name:v.name,phone:v.phone,address:v.address,zip:v.zip2,notes:v.notes};
+ $('send').disabled=true;$('send').textContent='Booking';$('err').textContent='';
+ try{await store.book(sid(st.d,st.t,w),b);st.ok=`${S[st.s].n} with ${W[w]} on ${long(b.date)} at ${clock(b.time)}. The price is $${S[st.s].p}.`;st.f={};F0.forEach(i=>$(i).value=i==='zip2'?'07040':'');st.p=3;st.t='';go(3)}
+ catch(x){$('err').textContent=x?.code==='taken'?'Someone just took that time. Please go back and pick another.':'That did not go through, so you are not booked. Please try again, or call or text Mark at 201-407-4632.'}
+ $('send').disabled=false;$('send').textContent='Book this visit'});
+$('zip').addEventListener('input',e=>{st.z=e.target.value;$('zr').textContent=''});
+$('zf').addEventListener('submit',e=>{e.preventDefault();const z=$('zip').value.trim(),t=TOWN[z];
+ $('zr').textContent=t?`Yes, we come to ${t}. Go ahead and book.`:/^\d{5}$/.test(z)?"Sorry, that's outside our area. We only work in 07040 and 07079.":'Enter a 5-digit ZIP code, like 07040.'});
+
+/* ---------- host page ---------- */
+let who=null,list=null,herr='',hf='all',past=false,hd=ny().d,ask='',unsub,busy='';
+let seen=0;try{seen=+localStorage.getItem('om-seen')||0}catch{}
+const card=b=>`<article class="bk${b.done?' done':''}"><h4><span>${clock(b.time)}, ${esc(W[b.who]||b.who)}${b.at>seen&&!b.done?'<em>New</em>':''}</span><span>$${S[b.job]?.p??''}</span></h4><p>${esc(S[b.job]?.n||b.job)}${b.done?', done':''}</p><p style="margin-top:8px"><b>${esc(b.name)}</b><br>${esc(b.address)}, ${esc(TOWN[b.zip]||b.zip)}</p>${b.notes?`<p style="margin-top:6px">Note: ${esc(b.notes)}</p>`:''}<a href="tel:${esc(String(b.phone).replace(/[^\d+]/g,''))}">Call ${esc(b.phone)}</a><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address+', '+(TOWN[b.zip]||'')+', NJ '+b.zip)}">Directions</a><div class="seg">${ask===b.id?`<button data-x="${esc(b.id)}">Yes, cancel it</button><button data-a="keep">Keep it</button>`:`<button data-k="${esc(b.id)}">${b.done?'Mark not done':'Mark done'}</button><button data-q="${esc(b.id)}">Cancel visit</button>`}</div></article>`;
+const seg=(o,v,a)=>`<div class="seg">${Object.entries(o).map(([k,n])=>`<button data-${a}="${k}" aria-pressed="${k===v}">${n}</button>`).join('')}</div>`;
+const drawHost=()=>{if($('host').hidden)return;const el=$('hin');
+ if(!store)return el.innerHTML=`<h2>${failed?'The host page could not load':'Loading'}</h2><a class="ln" href="#top">Back to the website</a>`;
+ if(!who)return el.innerHTML=`<h2>Host sign in</h2><p style="margin:16px 0 20px">For Otto and Mark. Customers don't need to sign in to book.</p><button class="btn" style="max-width:340px" data-a="in">${FIREBASE?'Sign in with Google':'Open the preview host page'}</button><p class="err">${esc(herr)}</p><a class="ln" href="#top">Back to the website</a>`;
+ const n=ny().d,all=(list||[]).filter(b=>(hf==='all'||b.who===hf)&&(past?b.date<n:b.date>=n)).sort((a,b)=>(a.date+a.time<b.date+b.time?-1:1)*(past?-1:1)),by=Object.groupBy?.(all,b=>b.date)||all.reduce((o,b)=>((o[b.date]??=[]).push(b),o),{});
+ const sx=$('hdays')?.scrollLeft||0,base=({full:FULL,school:AFTER,off:[]})[mode(hd)],booked=new Set((list||[]).map(b=>b.id));
+ el.innerHTML=`<div class="hd"><h2>Your bookings</h2><span><a class="lnk" style="display:inline-block;margin-right:18px" href="#top">Website</a><button class="lnk" data-a="out">Sign out</button></span></div><p class="err">${esc(herr)}</p>
+ ${list?`<div class="hg"><div>${seg({all:'Both of us',otto:'Otto',mark:'Mark'},hf,'f')}${seg({up:'Upcoming',past:'Past 30 days'},past?'past':'up','p')}${Object.entries(by).map(([d,b])=>`<h3 class="day">${d===n?'Today, ':''}${long(d)}</h3>${b.map(card).join('')}`).join('')||`<p style="margin-top:24px">${past?'No past visits.':'No visits booked yet. New ones show up here by themselves.'}</p>`}</div>
+ <div><h3>When you're open</h3><p style="margin-top:6px">Weekdays start as school days. Set breaks to full days.</p><div class="strip" id="hdays" style="margin-top:12px"></div><p style="font-weight:700;margin-top:8px">${long(hd)}</p>${seg(MODES,mode(hd),'m')}
+ ${base.length?`<p>Tap a time to block it or open it again.</p>${Object.entries(W).map(([k,nm])=>`<p style="font-weight:500;margin:14px 0 6px">${nm}</p><div class="times">${base.map(t=>{const id=sid(hd,t,k),bk=booked.has(id),off=taken?.has(id);return`<button data-b="${id}"${bk?' disabled':''} aria-pressed="${!off&&!bk}" aria-label="${nm}, ${clock(t)}, ${bk?'booked':off?'blocked':'open'}">${clock(t)}<br><small>${bk?'Booked':off?'Blocked':'Open'}</small></button>`}).join('')}</div>`).join('')}`:'<p>Nobody can book this day.</p>'}</div></div>`:'<p style="margin-top:20px">'+(herr?'':'Loading bookings')+'</p>'}`;
+ if(list){strip($('hdays'),hd,()=>false);$('hdays').scrollLeft=sx}};
+const run=async f=>{herr='';try{await f()}catch(e){herr=e?.code==='auth/popup-closed-by-user'?'Sign-in was closed before it finished.':'That did not save. Check your connection and try again.'}drawHost()};
+$('host').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.a==='in')run(()=>store.signIn());else if(d.a==='out')run(()=>store.signOut());
+ else if(d.a==='keep'){ask='';drawHost()}else if(d.q){ask=d.q;drawHost()}
+ else if(d.x){ask='';run(()=>store.cancel(d.x))}else if(d.k)run(()=>store.done(d.k,!list.find(x=>x.id===d.k).done));
+ else if(d.f){hf=d.f;drawHost()}else if(d.p){past=d.p==='past';drawHost()}else if(d.d){hd=d.d;drawHost()}
+ else if(d.m)run(()=>store.day(hd,d.m));else if(d.b)run(()=>store.block(d.b,!taken.has(d.b)))});
+const route=()=>{const h=location.hash==='#host',was=!$('host').hidden;$('host').hidden=!h;$('site').hidden=h;if(h){drawHost();scrollTo(0,0)}else if(was){if(list)try{localStorage.setItem('om-seen',seen=Date.now())}catch{}const t=$(location.hash.slice(1));t?t.scrollIntoView():scrollTo(0,0)}};
+addEventListener('hashchange',route);
+
+/* ---------- start ---------- */
+const boot=async()=>{const bad=()=>{failed=true;draw();drawHost()};$('demo').hidden=!!FIREBASE;
+ try{store=FIREBASE?await live():demo()}catch{return bad()}
+ store.open((t,d)=>{taken=t;days=d;draw();drawHost()},bad);
+ store.auth(u=>{who=u;unsub?.();unsub=list=null;herr='';if(u)unsub=store.bookings(l=>{list=l;drawHost()},()=>{herr=`${u} is not on the host list, so it can't see bookings. Sign out and use a host account.`;drawHost()});drawHost()})};
+const h=window.claude?.hot;h?.snapshot?.(()=>st);
+const start=d=>{if(d&&S[d.s])st={...st,...d};$('zip').value=st.z;F0.forEach(i=>{if(st.f[i])$(i).value=st.f[i]});draw();route();boot()};
+h?.ready?h.ready(start):start(h?.data);
+setInterval(()=>{if(!document.hidden&&taken&&st.p===1)draw()},60000);
+</script></body></html>
